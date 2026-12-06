@@ -794,3 +794,13 @@ grid-template-columns: 1fr;
     max-width: 92vw;
 }
 
+.lib-avatar-wrap {
+    width: 110px;
+    flex-shrink: 0;
+}
+
+.lib-avatar {
+    display: block;
+    width: 110px;
+    height: auto;
+}
