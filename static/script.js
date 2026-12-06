@@ -22,8 +22,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let allBooks = [];
     let uniqueYears = [];
-    let currentPage = 1; //при открытии сайта показывается первая страница
+    let currentPage = Math.max(
+        1,
+        parseInt(new URLSearchParams(window.location.search).get("page"), 10) || 1
+        
+    ); //при открытии сайта показывается первая страница, либо сохр-ся текущая
+
     const booksPerPage = 20; //на каждой странцие не более 20 книг (пагинация)
+
+    // Сохраняем номер текущей страницы в адресной строке
+    function updatePageUrl() {
+    const url = new URL(window.location);
+        if (currentPage === 1) {
+        url.searchParams.delete("page");
+    } else {
+    url.searchParams.set("page", currentPage);
+    }
+
+history.replaceState(null, "", url);
+}
 
     // Книги, сведения о которых уже открывали.
     // Сохраняем отметки в браузере, чтобы они не пропадали после обновления страницы.
@@ -486,6 +503,17 @@ requestAnimationFrame(drawFrame);
         pagination.innerHTML = "";
 
         const totalPages = Math.ceil(bookList.length / booksPerPage);
+
+        // Проверяем, существует ли запрошенная страница
+            if (currentPage > totalPages && totalPages > 0) {
+            currentPage = totalPages;
+        }
+
+            if (totalPages === 0) {
+            currentPage = 1;
+        }
+
+updatePageUrl();
 
         const startIndex = (currentPage - 1) *booksPerPage;
         const endIndex = startIndex + booksPerPage;
