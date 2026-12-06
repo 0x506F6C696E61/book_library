@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Загружаем подробные сведения о выбранной книге
 async function openBookModal(bookId, card) {
     try {
-        const response = await fetch(`/books/${bookId}`);
+        const response = await fetch(/books/${bookId});
 
         if (!response.ok) {
             throw new Error(`Ошибка сервера: ${response.status}`);
@@ -63,50 +63,166 @@ async function openBookModal(bookId, card) {
         // Отмечаем книгу как просмотренную после успешной загрузки сведений.
         markBookAsViewed(card);
 
-
         // Очищаем содержимое предыдущей книги
 bookDetails.replaceChildren();
 
-// Добавляем сведения о книге
-const details = [
-    ["Название", book.title],
-    ["Автор", book.author],
-    ["Страна автора", book.author_country],
-    ["Издательство", book.publishers],
-    ["Язык издания", book.languages],
-    ["Год издания", book.years],
-    ["Переводчик", book.translator],
-    ["Моя оценка", book.liked]
-];
+    // Создаём общую область: портрет + сведения
+    const layout = document.createElement("div");
+    layout.className = "book-modal-layout";
 
-// Создаём отдельный блок для каждого сведения
-details.forEach(([label, value]) => {
-    if (value === null || value === undefined || value === "") {
-        return;
+    // Блок портрета автора
+    const portrait = document.createElement("div");
+    portrait.className = "author-portrait";
+
+    if (book.author_image) {
+        const canvas = document.createElement("canvas");
+        canvas.className = "author-portrait-canvas";
+
+        portrait.appendChild(canvas);
+
+        const img = new Image();
+
+        img.onload = () => {
+            animatePortrait(canvas, img);
+        };
+
+        img.onerror = () => {
+            portrait.textContent = "Портрет недоступен";
+        };
+
+        img.src = book.author_image;
+    } else {
+        portrait.textContent = "Портрет автора";
+        portrait.classList.add("author-portrait-empty");
     }
 
-    const item = document.createElement("div");
-    item.className = "book-detail";
+    // Блок сведений о книге
+    const detailsList = document.createElement("div");
+    detailsList.className = "book-details-list";
 
-    const title = document.createElement("span");
-    title.className = "book-detail-label";
-    title.textContent = label;
+    const details = [
+        ["Название", book.title],
+        ["Автор", book.author],
+        ["Страна автора", book.author_country],
+        ["Издательство", book.publishers],
+        ["Язык издания", book.languages],
+        ["Год издания", book.years],
+        ["Переводчик", book.translator],
+        ["Моя оценка", book.liked]
+    ];
 
-    const content = document.createElement("span");
-    content.className = "book-detail-value";
-    content.textContent = Array.isArray(value) ? value.join(", ") : value;
+    details.forEach(([label, value]) => {
+        if (
+            value === null ||
+            value === undefined ||
+            value === ""
+        ) {
+            return;
+        }
 
-    item.append(title, content);
-    bookDetails.appendChild(item);
-});
+        const item = document.createElement("div");
+        item.className = "book-detail";
 
-// Показываем боковую панель
-bookModal.classList.add("active");
-document.body.classList.add("panel-open");
+        const title = document.createElement("span");
+        title.className = "book-detail-label";
+        title.textContent = label;
 
-    } catch (error) {
-        console.error("Не удалось загрузить сведения о книге:", error);
+        const content = document.createElement("span");
+        content.className = "book-detail-value";
+        content.textContent = Array.isArray(value)
+            ? value.join(", ")
+            : value;
+
+        item.append(title, content);
+        detailsList.appendChild(item);
+    });
+
+    layout.append(portrait, detailsList);
+    bookDetails.appendChild(layout);
+
+    // Показываем боковую панель
+    bookModal.classList.add("active");
+    document.body.classList.add("panel-open");
+
+} catch (error) {
+    console.error("Не удалось загрузить сведения о книге:", error);
+}
+}
+
+
+function animatePortrait(canvas, img) {
+const ctx = canvas.getContext("2d");
+
+const width = 300;
+const height = 360;
+
+canvas.width = width;
+canvas.height = height;
+
+const tempCanvas = document.createElement("canvas");
+const tempCtx = tempCanvas.getContext("2d");
+
+const duration = 1400;
+const startTime = performance.now();
+
+function drawFrame(currentTime) {
+    const progress = Math.min(
+        (currentTime - startTime) / duration,
+        1
+    );
+
+    // Плавно уменьшаем размер пикселя
+    const pixelSize = Math.max(
+        1,
+        Math.round(24 * (1 - progress))
+    );
+
+    const smallWidth = Math.max(
+        1,
+        Math.ceil(width / pixelSize)
+    );
+
+    const smallHeight = Math.max(
+        1,
+        Math.ceil(height / pixelSize)
+    );
+
+    tempCanvas.width = smallWidth;
+    tempCanvas.height = smallHeight;
+
+    tempCtx.imageSmoothingEnabled = true;
+
+    // Уменьшаем изображение
+    tempCtx.drawImage(
+        img,
+        0,
+        0,
+        smallWidth,
+        smallHeight
+    );
+
+    // Увеличиваем его обратно без сглаживания
+    ctx.clearRect(0, 0, width, height);
+    ctx.imageSmoothingEnabled = false;
+
+    ctx.drawImage(
+        tempCanvas,
+        0,
+        0,
+        smallWidth,
+        smallHeight,
+        0,
+        0,
+        width,
+        height
+    );
+
+    if (progress < 1) {
+        requestAnimationFrame(drawFrame);
     }
+}
+
+requestAnimationFrame(drawFrame);
 }
 
     async function loadBooks() {
