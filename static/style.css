@@ -794,13 +794,16 @@ grid-template-columns: 1fr;
     max-width: 92vw;
 }
 
+/*задаем размеры Девочки*/
 .lib-avatar-wrap {
-    width: 110px;
-    flex-shrink: 0;
+    width: 70px;
+    height: 75px;
+    flex: 0 0 70px;
+    overflow: hidden;
 }
 
 .lib-avatar {
     display: block;
-    width: 110px;
-    height: auto;
+    width: 100% !important;
+    height: 100% !important;
 }
