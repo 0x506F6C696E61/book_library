@@ -722,10 +722,25 @@ select:focus-visible,
 
 .book-modal-layout {
 display: grid;
-grid-template-columns: 180px minmax(0, 1fr);
-gap: 24px;
+grid-template-columns: 170px minmax(0, 1fr);
+gap: 20px;
 align-items: start;
 width: 100%;
+}
+
+.book-details-list {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.book-details-list .book-detail {
+    min-width: 0;
+}
+
+.book-details-list .book-detail-value {
+    overflow-wrap: anywhere;
 }
 
 .author-portrait {
@@ -772,3 +787,10 @@ grid-template-columns: 1fr;
     margin: 0 auto;
 }
 }
+
+/*увеличиваем ширину боковой панели*/
+.book-panel {
+    width: 620px;
+    max-width: 92vw;
+}
+

@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Загружаем подробные сведения о выбранной книге
 async function openBookModal(bookId, card) {
     try {
-        const response = await fetch(/books/${bookId});
+        const response = await fetch(`/books/${bookId}`);
 
         if (!response.ok) {
             throw new Error(`Ошибка сервера: ${response.status}`);
@@ -156,13 +156,30 @@ const ctx = canvas.getContext("2d");
 const width = 300;
 const height = 360;
 
+const sourceRatio = img.width / img.height;
+const targetRatio = width / height;
+
+let sx = 0;
+let sy = 0;
+let sw = img.width;
+let sh = img.height;
+
+if (sourceRatio > targetRatio) {
+sw = img.height * targetRatio;
+sx = (img.width - sw) / 2;
+} else {
+sh = img.width / targetRatio;
+sy = (img.height - sh) / 2;
+}
+
 canvas.width = width;
 canvas.height = height;
 
 const tempCanvas = document.createElement("canvas");
 const tempCtx = tempCanvas.getContext("2d");
 
-const duration = 1400;
+//длительность анимации
+const duration = 800;
 const startTime = performance.now();
 
 function drawFrame(currentTime) {
@@ -195,6 +212,7 @@ function drawFrame(currentTime) {
     // Уменьшаем изображение
     tempCtx.drawImage(
         img,
+        sx, sy, sw, sh,
         0,
         0,
         smallWidth,
