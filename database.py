@@ -143,6 +143,18 @@ def get_book(book_id):
                     WHERE e.book_id = b.book_id
                 ) AS translators
 
+                --Портрет автора
+                (
+                    SELECT a.image_path
+                    FROM book_authors ba
+                    JOIN authors a USING (author_id)
+                    WHERE ba.book_id = b.book_id
+                        AND a.image_path IS NOT NULL
+                        AND a.image_path <> ''
+                    ORDER BY ba.author_id
+                    LIMIT 1
+                ) AS author_image
+
             FROM books b
             WHERE b.book_id = %s
         """, (book_id,))
@@ -161,7 +173,8 @@ def get_book(book_id):
             "years": row[5] or [],
             "publishers": row[6] or [],
             "languages": row[7] or [],
-            "translator": row[8]
+            "translator": row[8],
+            "author_image": row[9]
         }
 
 
