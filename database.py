@@ -141,7 +141,7 @@ def get_book(book_id):
                     JOIN edition_translators et USING (edition_id)
                     JOIN translators t USING (translator_id)
                     WHERE e.book_id = b.book_id
-                ) AS translators
+                ) AS translators,
 
                 --Портрет автора
                 (
