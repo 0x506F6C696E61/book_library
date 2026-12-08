@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/static/favicon.ico" type="image/vnd.microsoft.icon">
     <title>Моя библиотека</title>
-    <link rel="stylesheet" href="/static/style.css?v=2">
+    <link rel="stylesheet" href="/static/style.css?v=4">
 </head>
 <body>
 
@@ -13,179 +13,13 @@
         <div class="header-container">
             <div class="header-top">
                 <h1 class="site-title">Моя библиотека</h1>
-                <!-- Размещаем SVG девочки -->
-                <div class="lib-avatar-wrap" 
-                     aria-label="Анимированная хозяйка библиотеки">
-
-                <svg class="lib-avatar" viewBox="0 0 340 360" width="340" height="360" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="bgLibrary" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#f8f2ea" />
-        <stop offset="55%" stop-color="#efe7dc" />
-        <stop offset="100%" stop-color="#e3ecf5" />
-      </linearGradient>
-
-      <linearGradient id="skinTone" x1="0" y1="0" x2="0.4" y2="1">
-        <stop offset="0%" stop-color="#f7d6c6" />
-        <stop offset="65%" stop-color="#ecc2b0" />
-        <stop offset="100%" stop-color="#dfa994" />
-      </linearGradient>
-
-      <linearGradient id="skinShadow" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#dfa994" stop-opacity="0" />
-        <stop offset="100%" stop-color="#c98d77" stop-opacity="0.45" />
-      </linearGradient>
-
-      <linearGradient id="ashHair" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#b99672" />
-        <stop offset="50%" stop-color="#9e7a56" />
-        <stop offset="100%" stop-color="#7c5b3c" />
-      </linearGradient>
-
-      <linearGradient id="ashHairDark" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#866343" />
-        <stop offset="100%" stop-color="#62462c" />
-      </linearGradient>
-
-      <linearGradient id="sweaterSoft" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#f5a9c0" />
-        <stop offset="100%" stop-color="#df7e9c" />
-      </linearGradient>
-
-      <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#e98c9e" stop-opacity="0.42" />
-        <stop offset="100%" stop-color="#e98c9e" stop-opacity="0" />
-      </radialGradient>
-    </defs>
-
-        <!-- Декоративные книги на фоне -->
-    <g class="book book-left">
-      <rect x="34" y="72" width="28" height="36" rx="4" fill="#6d8cb5" transform="rotate(-10 48 90)" />
-      <line x1="40" y1="79" x2="54" y2="77" stroke="#f7f4ef" stroke-width="2" stroke-linecap="round" />
-      <line x1="41" y1="86" x2="55" y2="84" stroke="#f7f4ef" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
-    </g>
-
-    <g class="book book-right">
-      <rect x="274" y="88" width="30" height="38" rx="4" fill="#dfa552" transform="rotate(11 289 107)" />
-      <line x1="280" y1="96" x2="296" y2="99" stroke="#fffdf9" stroke-width="2" stroke-linecap="round" />
-      <line x1="279" y1="103" x2="295" y2="106" stroke="#fffdf9" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
-    </g>
-
-    <!-- Персонаж -->
-    <g class="portrait-group">
-      <!-- Задняя часть причёски (каре до линии челюсти/шеи) -->
-      <path d="M104 148
-               C102 102, 130 74, 170 74
-               C210 74, 238 102, 236 148
-               L235 206
-               C216 212, 202 206, 198 194
-               L142 194
-               C138 206, 124 212, 105 206 Z"
-            fill="url(#ashHairDark)" />
-
-      <!-- Плечи и кардиган -->
-      <path d="M88 336
-               C92 276, 124 252, 170 252
-               C216 252, 248 276, 252 336 Z"
-            fill="url(#sweaterSoft)" />
-      <path d="M148 254 L170 308 L192 254 Z" fill="#fcf8f2" />
-      <circle cx="170" cy="284" r="4.5" fill="#f3c44f" />
-      <circle cx="170" cy="306" r="4.5" fill="#f3c44f" />
-
-      <!-- Шея с тенью под подбородком -->
-      <path d="M153 216 L187 216 L190 256 L150 256 Z" fill="url(#skinTone)" />
-      <path d="M153 216 Q170 232 187 216 L187 232 Q170 242 153 232 Z" fill="url(#skinShadow)" />
-
-      <!-- Лёгкие серьги -->
-      <circle cx="116" cy="188" r="5" fill="#f3c44f" />
-      <circle cx="224" cy="188" r="5" fill="#f3c44f" />
-
-      <!-- Форма лица (мягкий овал, скулы, сужение к подбородку) -->
-      <path d="M118 144
-               C118 104, 140 86, 170 86
-               C200 86, 222 104, 222 144
-               C222 174, 208 198, 186 214
-               C176 222, 164 222, 154 214
-               C132 198, 118 174, 118 144 Z"
-            fill="url(#skinTone)" />
-
-      <!-- Мягкая тень вдоль нижней границы лица -->
-      <path d="M122 162
-               C128 188, 142 206, 156 215
-               C165 221, 175 221, 184 215
-               C198 206, 212 188, 218 162
-               C212 186, 194 206, 170 208
-               C146 206, 128 186, 122 162 Z"
-            fill="url(#skinShadow)" />
-
-      <!-- Румянец -->
-      <ellipse cx="140" cy="168" rx="13" ry="8" fill="url(#blushGrad)" />
-      <ellipse cx="200" cy="168" rx="13" ry="8" fill="url(#blushGrad)" />
-
-      <!-- Брови (изящный плавный изгиб) -->
-      <path d="M134 134 C142 128, 153 129, 160 134"
-            fill="none" stroke="#6c4d32" stroke-width="3.2" stroke-linecap="round" />
-      <path d="M180 134 C187 129, 198 128, 206 134"
-            fill="none" stroke="#6c4d32" stroke-width="3.2" stroke-linecap="round" />
-
-      <!-- Глаза (тёмно-карие с бликами) -->
-      <g class="eyes-group">
-        <!-- Левый глаз -->
-        <ellipse cx="147" cy="148" rx="9" ry="6.2" fill="#ffffff" />
-        <circle cx="147.5" cy="148.2" r="5.3" fill="#3a281e" />
-        <circle cx="147.5" cy="148.2" r="2.3" fill="#18100c" />
-        <circle cx="145.3" cy="146" r="1.7" fill="#ffffff" />
-
-        <!-- Правый глаз -->
-        <ellipse cx="193" cy="148" rx="9" ry="6.2" fill="#ffffff" />
-        <circle cx="192.5" cy="148.2" r="5.3" fill="#3a281e" />
-        <circle cx="192.5" cy="148.2" r="2.3" fill="#18100c" />
-        <circle cx="190.3" cy="146" r="1.7" fill="#ffffff" />
-
-        <!-- Верхняя линия ресниц -->
-        <path d="M137.5 147.5 Q147 140.5 156.5 147.5"
-              fill="none" stroke="#3c2a1e" stroke-width="2.4" stroke-linecap="round" />
-        <path d="M183.5 147.5 Q193 140.5 202.5 147.5"
-              fill="none" stroke="#3c2a1e" stroke-width="2.4" stroke-linecap="round" />
-      </g>
-
-      <!-- Закрытые веки для моргания -->
-      <g class="lids-group">
-        <path d="M138 148 Q147 152 156 148" fill="none" stroke="#4a3322" stroke-width="2.8" stroke-linecap="round" />
-        <path d="M184 148 Q193 152 202 148" fill="none" stroke="#4a3322" stroke-width="2.8" stroke-linecap="round" />
-      </g>
-
-      <!-- Нос (аккуратная спинка и мягкий кончик) -->
-      <path d="M170 144 L168.5 165" fill="none" stroke="#cf957f" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
-      <path d="M164.5 167.5 Q170 171.5 175.5 167.5" fill="none" stroke="#c48670" stroke-width="2.2" stroke-linecap="round" />
-
-      <!-- Мягкая улыбка и губы -->
-      <g class="mouth-group">
-        <!-- Верхняя губа -->
-        <path d="M155 184 Q163 181 170 183 Q177 181 185 184"
-              fill="none" stroke="#b95d6e" stroke-width="2.2" stroke-linecap="round" />
-        <!-- Нижняя губа / линия улыбки -->
-        <path d="M155 184 Q170 194.5 185 184"
-              fill="none" stroke="#c86b7c" stroke-width="2.6" stroke-linecap="round" />
-      </g>
-
-      <!-- Пряди по бокам и мягкая чёлка -->
-      <path d="M114 148
-               C113 102, 136 76, 170 76
-               C204 76, 227 102, 226 148
-               L221 196
-               C215 174, 211 146, 207 128
-               L197 143 L191 124 L181 142 L171 121 L160 142 L150 124 L141 142 L132 128
-               C126 148, 122 174, 119 196 Z"
-            fill="url(#ashHair)" />
-
-      <!-- Тонкие прядки-блики в чёлке -->
-      <path d="M144 96 Q140 116 136 134" fill="none" stroke="#cfaE8b" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
-      <path d="M170 92 Q170 112 170 128" fill="none" stroke="#cfaE8b" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
-      <path d="M196 96 Q200 116 204 134" fill="none" stroke="#cfaE8b" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
-    </g>
-  </svg>
-
+                <!-- Миниатюрная хозяйка библиотеки -->
+                <div class="lib-avatar-wrap" aria-label="Хозяйка библиотеки">
+                    <img
+                        src="/static/mascot/mascot-smile.gif"
+                        class="lib-avatar"
+                        alt="Хозяйка библиотеки"
+                    >
                 </div>
             </div>
 
@@ -261,6 +95,6 @@
 
     </div>
     
-    <script src="/static/script.js?v=3"></script>
+    <script src="/static/script.js?v=4"></script>
 </body>
 </html>

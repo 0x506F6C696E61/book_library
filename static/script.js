@@ -42,8 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
 history.replaceState(null, "", url);
 }
 
-    // Книги, сведения о которых уже открывали.
-    // Сохраняем отметки в браузере, чтобы они не пропадали после обновления страницы.
+    // Подсветка действует только пока открыто окно сведений о книге.
     let activeViewedCard = null;
 
     function markBookAsViewed(card) {
@@ -51,19 +50,24 @@ history.replaceState(null, "", url);
             activeViewedCard.classList.remove("is-viewed");
         }
 
-        activeViewedCard = card;
+        activeViewedCard = card || null;
 
         if (activeViewedCard) {
             activeViewedCard.classList.add("is-viewed");
         }
     }
 
-    //возвращаем точку в исходнон состояние
     function resetViewedCard() {
         if (activeViewedCard) {
             activeViewedCard.classList.remove("is-viewed");
             activeViewedCard = null;
         }
+    }
+
+    function closeBookModal() {
+        bookModal.classList.remove("active");
+        document.body.classList.remove("panel-open");
+        resetViewedCard();
     }
 
     // Загружаем подробные сведения о выбранной книге
@@ -651,27 +655,19 @@ applyFilters();
 loadBooks();
 
 // Закрываем окно по нажатию на крестик
-modalClose.addEventListener("click", () => {
-bookModal.classList.remove("active");
-document.body.classList.remove("panel-open");
-resetViewedCard();
-});
+modalClose.addEventListener("click", closeBookModal);
 
-// Закрываем окно по нажатию на затемнённую область
+// Закрываем окно по нажатию за пределами боковой панели
 bookModal.addEventListener("click", (event) => {
 if (event.target === bookModal) {
-bookModal.classList.remove("active");
-document.body.classList.remove("panel-open");
-resetViewedCard();
+closeBookModal();
 }
 });
 
 // Закрываем окно по нажатию клавиши Escape
 document.addEventListener("keydown", (event) => {
 if (event.key === "Escape" && bookModal.classList.contains("active")) {
-bookModal.classList.remove("active");
-document.body.classList.remove("panel-open");
-resetViewedCard();
+closeBookModal();
 }
 });
 
